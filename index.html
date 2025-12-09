@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AWS Cloud Academy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- INTERNAL CSS -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050816;
+      color: #f5f5f5;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout Helpers */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      background: linear-gradient(135deg, #ff7a18, #af002d 80%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(175, 0, 45, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(175, 0, 45, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ff7a18;
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 122, 24, 0.1);
+      box-shadow: 0 4px 15px rgba(255, 122, 24, 0.4);
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 22, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 20% 20%, #ffea8a, #ff7a18 40%, #af002d 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      color: #050816;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff7a18, #af002d);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Mobile Menu */
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .nav-links-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem 0 0.75rem 0;
+      font-size: 0.95rem;
+    }
+
+    .nav-links-mobile a {
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 3rem 0 4rem;
+      background: radial-gradient(circle at top, #1f2937 0%, #050816 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 3fr 2.5fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.03);
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+    }
+
+    .hero-title {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ff7a18, #ffd166, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #cbd5f5;
+      margin-bottom: 1.5rem;
+      max-width: 32rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta span strong {
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .hero-card {
+      border-radius: 24px;
+      padding: 1.75rem 1.5rem;
+      background: radial-gradient(circle at 0 0, rgba(250, 204, 21, 0.12), transparent 55%),
+                  radial-gradient(circle at 100% 0, rgba(56, 189, 248, 0.12), transparent 55%),
+                  #020617;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.8);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-chip {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .progress-wrap {
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-bottom: 0.25rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.4);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 78%;
+      background: linear-gradient(90deg, #22c55e, #a3e635);
+      border-radius: inherit;
+    }
+
+    .hero-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-card-item {
+      padding: 0.7rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .hero-card-item span {
+      display: block;
+      color: #9ca3af;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-card-item strong {
+      font-size: 0.9rem;
+    }
+
+    /* Section Base */
+    section {
+      padding: 3rem 0;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    section p.section-subtitle {
+      text-align: center;
+      color: #9ca3af;
+      max-width: 30rem;
+      margin: 0 auto 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Courses */
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .course-card {
+      background: #020617;
+      border-radius: 20px;
+      padding: 1.25rem 1.2rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 16px 30px rgba(15, 23, 42, 0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .course-tag {
+      font-size: 0.7rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .course-title {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .course-desc {
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .course-meta strong {
+      color: #e5e7eb;
+    }
+
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.3rem;
+    }
+
+    .course-price {
+      font-size: 0.9rem;
+    }
+
+    .course-price span {
+      color: #9ca3af;
+      font-size: 0.8rem;
+      text-decoration: line-through;
+      margin-right: 0.25rem;
+    }
+
+    /* Why Us / Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      background: #020617;
+      border-radius: 18px;
+      padding: 1.1rem 1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Simple colored icon backgrounds */
+    .icon-orange { background: rgba(249, 115, 22, 0.2); }
+    .icon-green { background: rgba(34, 197, 94, 0.2); }
+    .icon-blue  { background: rgba(59, 130, 246, 0.2); }
+
+    /* Testimonials */
+    .testimonials {
+      background: radial-gradient(circle at 15% 0, rgba(56, 189, 248, 0.18), transparent 55%),
+                  radial-gradient(circle at 85% 100%, rgba(249, 115, 22, 0.18), transparent 55%),
+                  #020617;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 18px;
+      padding: 1.2rem 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial-card::before {
+      content: "“";
+      position: absolute;
+      top: -20px;
+      left: 10px;
+      font-size: 4rem;
+      color: rgba(148, 163, 184, 0.2);
+    }
+
+    .testimonial-body {
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonial-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .rating {
+      font-size: 0.8rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-info-list {
+      list-style: none;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    .contact-info-list li {
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-form {
+      background: #020617;
+      border-radius: 20px;
+      padding: 1.5rem 1.4rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.85);
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.85rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.4);
+    }
+
+    .form-helper {
+      font-size: 0.75rem;
+      color: #9ca3af;
+      margin-top: 0.15rem;
+    }
+
+    .error {
+      color: #fca5a5;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      display: none;
+    }
+
+    .form-success {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: #4ade80;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 1rem 0 1.5rem;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .courses-grid, .features-grid, .testimonials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .nav-open .nav-links-mobile {
+        display: flex;
+      }
+
+      .hero {
+        padding-top: 2rem;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .courses-grid, .features-grid, .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 2.5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.75rem;
+      }
+      .hero-subtitle {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <div class="logo">
+        <div class="logo-mark">AWS</div>
+        <span>AWS Cloud Academy</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn-outline btn" onclick="scrollToSection('courses')">Browse Courses</button>
+        <button class="btn" onclick="scrollToSection('contact')">Enroll Now</button>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        ☰
+      </button>
+    </div>
+
+    <div class="container nav-links-mobile" id="navMobile">
+      <a href="#hero">Home</a>
+      <a href="#courses">Courses</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Live + Recorded AWS Training
+          </div>
+          <h1 class="hero-title">
+            Become an <span class="gradient-text">AWS Cloud Engineer</span> in 12 Weeks.
+          </h1>
+          <p class="hero-subtitle">
+            Hands-on AWS training with real projects, mock interviews, and certification preparation for
+            <strong>Cloud Practitioner, Solutions Architect, DevOps Engineer</strong> and more.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn" onclick="scrollToSection('contact')">Book Free Demo Class</button>
+            <button class="btn btn-outline" onclick="scrollToSection('courses')">View Course Roadmap</button>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>4.9/5</strong> rating from 1,200+ learners</span>
+            <span><strong>Job-ready</strong> projects & labs</span>
+            <span><strong>Mentor support</strong> till placement</span>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-header">
+            <div>
+              <div style="font-size:0.9rem; margin-bottom:0.25rem;">Upcoming AWS Batch</div>
+              <div style="font-size:0.8rem; color:#9ca3af;">
+                Starts <strong>Jan 5</strong> • Weekday & Weekend options
+              </div>
+            </div>
+            <span class="hero-chip">Seats filling fast</span>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Enrollment Status</span>
+              <span>78% filled</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="hero-card-grid">
+            <div class="hero-card-item">
+              <span>Duration</span>
+              <strong>12 Weeks</strong>
+            </div>
+            <div class="hero-card-item">
+              <span>Learning Mode</span>
+              <strong>Online Live</strong>
+            </div>
+            <div class="hero-card-item">
+              <span>Cert Prep</span>
+              <strong>CLF-C02, SAA-C03</strong>
+            </div>
+            <div class="hero-card-item">
+              <span>Placement</span>
+              <strong>100% Support</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses">
+      <div class="container">
+        <h2>Our AWS Courses</h2>
+        <p class="section-subtitle">
+          Structured, outcome-focused programs for beginners as well as working professionals.
+        </p>
+
+        <div class="courses-grid">
+          <!-- Course 1 -->
+          <article class="course-card">
+            <div>
+              <span class="course-tag">Beginner</span>
+              <h3 class="course-title">AWS Cloud Practitioner (CLF-C02)</h3>
+              <p class="course-desc">
+                Perfect starting point for non-tech and entry-level learners. Learn cloud basics, AWS core services,
+                security, pricing and architecture best practices.
+              </p>
+              <div class="course-meta">
+                <span>⏱ <strong>4 Weeks</strong> • 24+ Live Hours</span>
+                <span>🧪 Practice exams & flashcards</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span>₹14,999</span>₹9,999
+              </div>
+              <button class="btn btn-outline" onclick="selectCourse('AWS Cloud Practitioner')">Enroll</button>
+            </div>
+          </article>
+
+          <!-- Course 2 -->
+          <article class="course-card">
+            <div>
+              <span class="course-tag">Most Popular</span>
+              <h3 class="course-title">AWS Solutions Architect Associate (SAA-C03)</h3>
+              <p class="course-desc">
+                Design highly available, scalable, and cost-efficient architectures. Real-world case studies with
+                VPC, EC2, RDS, IAM, S3, Lambda and more.
+              </p>
+              <div class="course-meta">
+                <span>⏱ <strong>8 Weeks</strong> • 40+ Live Hours</span>
+                <span>🧪 3 full-length mock exams</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span>₹24,999</span>₹16,999
+              </div>
+              <button class="btn btn-outline" onclick="selectCourse('AWS Solutions Architect Associate')">
+                Enroll
+              </button>
+            </div>
+          </article>
+
+          <!-- Course 3 -->
+          <article class="course-card">
+            <div>
+              <span class="course-tag">Advanced</span>
+              <h3 class="course-title">AWS DevOps & CI/CD on Cloud</h3>
+              <p class="course-desc">
+                Implement CI/CD pipelines with CodePipeline, CodeBuild, Docker, ECS, EKS, CloudWatch, IaC using
+                CloudFormation & Terraform.
+              </p>
+              <div class="course-meta">
+                <span>⏱ <strong>10 Weeks</strong> • 50+ Live Hours</span>
+                <span>🧪 5+ end-to-end projects</span>
+              </div>
+            </div>
+            <div class="course-footer">
+              <div class="course-price">
+                <span>₹32,999</span>₹22,499
+              </div>
+              <button class="btn btn-outline" onclick="selectCourse('AWS DevOps & CI/CD')">Enroll</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section id="why-us">
+      <div class="container">
+        <h2>Why Learn with Us?</h2>
+        <p class="section-subtitle">
+          We combine structured learning, mentoring, and real projects to make sure you are truly job-ready.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon icon-orange">🎯</div>
+            <h3>Certification First</h3>
+            <p>
+              Training aligned with official AWS exam blueprints, updated to the latest versions with exam-style
+              questions and flashcards.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon icon-green">🧑‍💻</div>
+            <h3>Hands-on Labs</h3>
+            <p>
+              Step-by-step guided labs on live AWS accounts so you actually build, break, and fix things in the cloud.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon icon-blue">💼</div>
+            <h3>Placement Support</h3>
+            <p>
+              Resume building, mock interviews, and referrals through our hiring partners to help you land your
+              first AWS role.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+      <div class="container">
+        <h2>What Our Learners Say</h2>
+        <p class="section-subtitle">
+          Thousands of students have started their cloud career with us and are now working in top companies.
+        </p>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-body">
+              I cleared my AWS Cloud Practitioner in the first attempt. The mock tests were exactly like the real exam.
+              The mentor answered all doubts patiently.
+            </p>
+            <div class="testimonial-footer">
+              <div>
+                <strong>Harish, Chennai</strong><br />
+                Cloud Support Engineer
+              </div>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-body">
+              The Solutions Architect course gave me the confidence to design real systems. I cracked my interview with
+              scenarios we practiced in class.
+            </p>
+            <div class="testimonial-footer">
+              <div>
+                <strong>Divya, Bengaluru</strong><br />
+                AWS Solutions Architect
+              </div>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-body">
+              DevOps on AWS was intense but worth it. The CI/CD project they made us build became the main highlight
+              in my portfolio.
+            </p>
+            <div class="testimonial-footer">
+              <div>
+                <strong>Rahul, Pune</strong><br />
+                DevOps Engineer
+              </div>
+              <div class="rating">⭐⭐⭐⭐⭐</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / ENROLL -->
+    <section id="contact">
+      <div class="container">
+        <h2>Book a Free Counseling Call</h2>
+        <p class="section-subtitle">
+          Not sure which AWS path is right for you? Share your details and our team will guide you.
+        </p>
+
+        <div class="contact-grid">
+          <div>
+            <h3 style="font-size:1.1rem; margin-bottom:0.5rem;">Talk to our AWS expert</h3>
+            <p style="color:#d1d5db; font-size:0.9rem;">
+              We will help you choose the right course based on your background, experience level, and career goals.
+            </p>
+            <ul class="contact-info-list">
+              <li>📍 Online + Classroom training (India)</li>
+              <li>📞 +91-98765-43210</li>
+              <li>✉️ support@awscloudacademy.in</li>
+              <li>🕒 Mon–Sun · 9:00 AM – 9:00 PM IST</li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="enquiryForm">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" />
+              <div class="error" id="nameError">Please enter your name.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+              <div class="error" id="emailError">Please enter a valid email.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Mobile Number *</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91-XXXXXXXXXX" />
+              <div class="error" id="phoneError">Please enter a valid mobile number.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="course">Preferred Course *</label>
+              <select id="course" name="course">
+                <option value="">Select a course</option>
+                <option value="AWS Cloud Practitioner">AWS Cloud Practitioner</option>
+                <option value="AWS Solutions Architect Associate">AWS Solutions Architect Associate</option>
+                <option value="AWS DevOps & CI/CD">AWS DevOps & CI/CD</option>
+              </select>
+              <div class="error" id="courseError">Please select a course.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Question (Optional)</label>
+              <textarea id="message" name="message" rows="3" placeholder="Tell us about your current profile and goals"></textarea>
+              <div class="form-helper">E.g., Fresher / 2+ years experience / switching from non-IT etc.</div>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%;">Submit & Get Call Back</button>
+
+            <div class="form-success" id="formSuccess">
+              ✅ Thank you! We received your details. Our team will contact you shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-row">
+      <div>© <span id="yearSpan"></span> AWS Cloud Academy. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERNAL JAVASCRIPT -->
+  <script>
+    // Mobile navigation toggle
+    (function () {
+      var navToggle = document.getElementById("navToggle");
+      var navMobile = document.getElementById("navMobile");
+      var header = document.querySelector("header");
+
+      navToggle.addEventListener("click", function () {
+        header.classList.toggle("nav-open");
+      });
+
+      // Close mobile menu on link click
+      navMobile.addEventListener("click", function (e) {
+        if (e.target.tagName.toLowerCase() === "a") {
+          header.classList.remove("nav-open");
+        }
+      });
+    })();
+
+    // Smooth scroll to section
+    function scrollToSection(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 70,
+        behavior: "smooth",
+      });
+    }
+
+    // Pre-select course in dropdown when user clicks Enroll
+    function selectCourse(courseName) {
+      var courseSelect = document.getElementById("course");
+      if (courseSelect) {
+        courseSelect.value = courseName;
+        scrollToSection("contact");
+      }
+    }
+
+    // Simple form validation
+    (function () {
+      var form = document.getElementById("enquiryForm");
+      var nameInput = document.getElementById("name");
+      var emailInput = document.getElementById("email");
+      var phoneInput = document.getElementById("phone");
+      var courseSelect = document.getElementById("course");
+
+      var nameError = document.getElementById("nameError");
+      var emailError = document.getElementById("emailError");
+      var phoneError = document.getElementById("phoneError");
+      var courseError = document.getElementById("courseError");
+      var successMsg = document.getElementById("formSuccess");
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function validatePhone(phone) {
+        return /^[0-9]{10}$/.test(phone.replace(/\D/g, ""));
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var isValid = true;
+
+        // Reset
+        nameError.style.display = "none";
+        emailError.style.display = "none";
+        phoneError.style.display = "none";
+        courseError.style.display = "none";
+        successMsg.style.display = "none";
+
+        if (!nameInput.value.trim()) {
+          nameError.style.display = "block";
+          isValid = false;
+        }
+
+        if (!validateEmail(emailInput.value.trim())) {
+          emailError.style.display = "block";
+          isValid = false;
+        }
+
+        if (!validatePhone(phoneInput.value.trim())) {
+          phoneError.style.display = "block";
+          isValid = false;
+        }
+
+        if (!courseSelect.value) {
+          courseError.style.display = "block";
+          isValid = false;
+        }
+
+        if (isValid) {
+          // In real project, send data to backend using fetch()
+          successMsg.style.display = "block";
+          form.reset();
+        }
+      });
+    })();
+
+    // Dynamic year in footer
+    (function () {
+      var yearSpan = document.getElementById("yearSpan");
+      yearSpan.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
